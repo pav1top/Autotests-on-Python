@@ -2,7 +2,12 @@ name: API tests
 
 on:
   push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   test:
@@ -18,5 +23,36 @@ jobs:
       - name: Install deps
         run: pip install -r requirements.txt
 
+      - name: Lint with ruff
+        run: ruff check .
+
       - name: Run tests
-        run: pytest -v
+        run: pytest
+
+      - name: Checkout gh-pages
+        if: always()
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Copy Allure history
+        if: always()
+        run: |
+          if [ -d "gh-pages/history" ]; then
+            mkdir -p allure-results/history
+            cp -r gh-pages/history/. allure-results/history/
+          fi
+
+      - name: Generate Allure report
+        if: always()
+        run: npx --yes allure-commandline generate allure-results -o allure-report --clean
+
+      - name: Deploy Allure report to GitHub Pages
+        if: always() && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-report

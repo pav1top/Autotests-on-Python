@@ -1,2 +1,6 @@
 pytest==9.2.0
 requests==2.34.2
+pydantic==2.14.4
+allure-pytest==2.16.2
+faker==40.83.0
+ruff==0.17.8
