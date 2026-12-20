@@ -1,0 +1,11 @@
+{
+  "method": "PUT",
+  "url": "https://jsonplaceholder.typicode.com/posts/1",
+  "params": null,
+  "body": {
+    "id": 1,
+    "title": "Always consider our claim foreign pretty",
+    "body": "Movement discuss performance. Leader indicate would Mr explain trouble movement.",
+    "userId": 8
+  }
+}

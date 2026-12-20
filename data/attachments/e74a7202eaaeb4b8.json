@@ -1,0 +1,8 @@
+{
+  "method": "PATCH",
+  "url": "https://jsonplaceholder.typicode.com/posts/1",
+  "params": null,
+  "body": {
+    "title": "patched title"
+  }
+}

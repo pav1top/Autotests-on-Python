@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "url": "https://jsonplaceholder.typicode.com/posts",
+  "params": null,
+  "body": {
+    "title": "View modern also window",
+    "body": "Box actually try. Ok student expect. Serious matter director challenge. Pattern close character agent million those.",
+    "userId": 10
+  }
+}

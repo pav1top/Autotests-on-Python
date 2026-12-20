@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "url": "https://jsonplaceholder.typicode.com/posts/abc",
+  "params": null,
+  "body": null
+}
